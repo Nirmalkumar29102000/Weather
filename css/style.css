@@ -1,0 +1,508 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    /* background:linear-gradient(135deg,#000000,#343737); */
+
+    overflow-x:hidden;
+
+     color:white;
+} 
+
+
+
+@keyframes gradient{
+
+    0%{
+
+        background-position:0% 50%;
+
+    }
+
+    50%{
+
+        background-position:100% 50%;
+
+    }
+
+    100%{
+
+        background-position:0% 50%;
+
+    }
+
+}
+
+
+
+@keyframes move{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.2);
+
+    }
+
+}
+
+/* Navbar */
+
+nav{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 8%;
+
+}
+
+.logo{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+}
+
+.logo i{
+
+    color:yellow;
+
+}
+
+nav ul{
+
+    display:flex;
+
+    gap:40px;
+
+    list-style:none;
+
+}
+
+nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:18px;
+
+    transition:.3s;
+
+}
+
+nav a:hover{
+
+    color:yellow;
+
+}
+
+/* Hero */
+
+.hero{
+
+    text-align:center;
+
+    margin-top:50px;
+
+}
+
+.hero h1{
+
+    font-size:55px;
+
+}
+
+.hero p{
+
+    margin:15px 0;
+
+    font-size:20px;
+
+}
+
+/* Search */
+
+.search-box{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-top:30px;
+
+}
+
+.search-box input{
+
+    width:350px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:50px 0 0 50px;
+
+    outline:none;
+
+    font-size:18px;
+
+}
+
+.search-box button{
+
+    width:70px;
+
+    border:none;
+
+    background:#ff9800;
+
+    color:white;
+
+    border-radius:0 50px 50px 0;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+}
+
+/* Weather Card */
+
+.weather{
+    height: auto;
+    display:flex;
+
+    justify-content:center;
+
+    margin-top:60px;
+
+}
+
+.card{
+
+    width:420px;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(30px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    
+
+    box-shadow:0 10px 40px rgba(0,0,0,.25);
+
+    text-align:center;
+
+    transition:.4s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-12px) scale(1.03);
+
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+
+}
+
+.card h1{
+
+    font-size:70px;
+
+}
+
+.details{
+
+    display:flex;
+
+    justify-content:space-around;
+
+    margin-top:30px;
+
+}
+
+
+
+.loader-container{
+    position:fixed;
+    inset:0;
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.loader{
+    width:70px;
+    height:70px;
+    border:8px solid rgba(255,255,255,.3);
+    border-top:8px solid white;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+
+    100%{
+        transform:rotate(360deg);
+    }
+
+}
+
+.search-box button{
+
+    transition:.3s;
+
+}
+
+.search-box button:hover{
+
+    transform:scale(1.1);
+
+    box-shadow:0 0 20px gold;
+
+}
+
+.search-box input:focus{
+
+    box-shadow:0 0 25px white;
+
+}
+
+/* Sunny */
+body.sunny{
+    background-image:url(./suuny.jpg);
+    background-size: 100% 100%;
+}
+
+/* Cloudy */
+body.cloudy{
+    background-image:url(./cloudy.jpg);
+    background-size: 100% 100%;
+}
+
+/* Rain */
+body.rain{
+    background-image:url(./rainny.jpg);
+    background-size: 100% 100%;
+}
+
+/* Snow */
+body.snow{
+    background-image:url(./snow.jpg);
+    background-size: 100% 100%;
+}
+
+/* Night */
+body.night{
+    background-image:url(./night.jpg);
+    background-size: 100% 100%;
+}
+
+.location-btn{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+}
+
+.location-btn button{
+    padding:12px 25px;
+    border:none;
+    border-radius:50px;
+    background:#2196F3;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.location-btn button:hover{
+    background:#1976D2;
+    transform:translateY(-3px);
+}
+
+#themeBtn{
+
+    width:50px;
+    height:50px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    font-size:22px;
+
+    background:white;
+
+    transition:.3s;
+
+}
+
+#themeBtn:hover{
+
+    transform:rotate(180deg);
+
+}
+
+body.dark{
+
+    background:#111827;
+
+    color:white;
+
+}
+
+body.dark .card{
+
+    background:rgba(0,0,0,.35);
+
+}
+
+body.dark .detail-card{
+
+    background:rgba(255,255,255,.08);
+
+}
+
+#icon{
+
+    width:120px;
+
+    animation:float 3s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+}
+
+.card{
+
+    animation:fadeUp .8s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(60px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.logo{
+
+    animation:pulse 2s infinite;
+
+}
+
+@keyframes pulse{
+
+    0%,100%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+    }
+
+}
+
+.search-box{
+
+    transition:.4s;
+
+}
+
+.search-box:hover{
+
+    transform:scale(1.02);
+
+}
+
+.toast{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#222;
+    color:white;
+    padding:15px 20px;
+    border-radius:10px;
+    opacity:0;
+    transform:translateX(100%);
+    transition:.4s;
+    z-index:10000;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(0);
+}
+
+footer{
+
+    margin-top:60px;
+
+    padding:25px;
+
+    text-align:center;
+
+    color:white;
+
+    opacity:.8;
+
+}
